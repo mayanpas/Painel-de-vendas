@@ -1,0 +1,204 @@
+* {
+  padding: 0;
+  margin: 0;
+  font-family: Helvetica;
+  box-sizing: border-box;
+  max-width: 100vw;
+}
+
+body {
+  background-color: #e5e5e5;
+}
+
+#header {
+  background-color: #00853d;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  position: sticky;
+}
+
+#container {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* MAIN */
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 3;
+}
+
+/* Cards gerais*/
+.card {
+  background-color: #fff;
+  padding: 2rem;
+}
+.titleHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Main - card DASHBOARD */
+#dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-around;
+}
+
+#vendasInfo,
+#qtdPedidosInfo,
+#mediaInfo {
+  font-size: 50px;
+  text-align: center;
+}
+
+/* Main - card vendas */
+#vendasActionButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+#toggleOrdenacao {
+  background-color: #00853d;
+  color: #fff;
+  padding: 0.5rem 0.7rem;
+  text-decoration: none;
+}
+
+/* TABELA */
+#tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#tabela thead {
+  background-color: #04b657;
+  color: #fff;
+}
+#tabela th {
+  padding: 1rem;
+  text-align: start;
+  border-bottom: 1px solid #00853d;
+}
+#tabela td {
+  padding: 1rem;
+  border-bottom: 1px solid #00853d;
+}
+
+/* ASIDE */
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ASIDE - PAGINA DE CRIAR VENDAS - FORM */
+/* Criar venda - ActionButtons */
+#criarVendasActionButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+#salvar {
+  width: 45%;
+  padding: 0.5rem;
+  background-color: #00853d;
+  border: #dbdbdb;
+  color: #fff;
+  cursor: pointer;
+}
+
+#salvar:hover {
+  background-color: #04b657;
+}
+#cancelar {
+  width: 45%;
+  padding: 0.5rem;
+  background-color: #e7e7e7;
+  border: #dbdbdb;
+  color: #000000;
+  cursor: pointer;
+}
+
+#cancelar:hover {
+  background-color: #acacac;
+  color: #fff;
+}
+
+/* Form */
+#form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.input {
+  background-color: #f2f2f2;
+  border: 1px solid #dbdbdb;
+  padding: 0.5rem;
+}
+.select {
+  padding: 0.5rem;
+  border: 1px solid #dbdbdb;
+}
+.btnToggleOrdenacao {
+  padding: 0.5rem 1rem;
+  background-color: #00853d;
+  border: 1px solid #dbdbdb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btnToggleOrdenacao:hover {
+  background-color: #04b657;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  #container {
+    flex-direction: column;
+    padding: .5rem;
+  }
+
+  main {
+    flex: 1;
+    gap: .5rem;
+  }
+  .card{
+    padding: 1rem;
+  }
+
+  #dashboard {
+    gap: 1rem;
+  }
+  /* .title{
+    font-size: 10px;
+  } */
+  #vendasInfo,
+  #qtdPedidosInfo,
+  #mediaInfo {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+  }
+  #salvar,
+  #cancelar {
+    width: 100%;
+  }
+
+  #tabela {
+    display: block;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel de vendas</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/scripts.js" defer></script>
+  </head>
+  <body>
+    <header id="header">
+      <h1 id="titulo-principal">Painel de vendas</h1>
+    </header>
+    <div id="container">
+      <main>
+        <div class="card">
+          <section id="dashboard">
+            <div id="totalVendas">
+              <p class="title">Total de vendas:</p>
+              <p id="vendasInfo"><span class="rs">R$</span>0</p>
+            </div>
+            <div id="qtdPedidos">
+              <p class="title">Qtd. de pedidos:</p>
+              <p id="qtdPedidosInfo">0</p>
+            </div>
+            <div id="mediaMensal">
+              <p class="title">Média por venda</p>
+              <p id="mediaInfo"><span class="rs">R$</span>0</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="card" id="cardVendas">
+          <div class="titleHeader">
+            <h2>Vendas:</h2>
+            <div id="vendasActionButtons">
+              <label for="ordenarPor">Ordenar por: </label>
+              <select
+                name="ordenarPor"
+                id="ordenarPor"
+                class="select"
+                onchange="produto.aplicarFiltrosEOrdenacao()"
+              >
+                <option value="">Sem ordenação</option>
+                <option value="cliente">Cliente</option>
+                <option value="valor">Valor</option>
+                <option value="produto">Produto</option>
+              </select>
+              <button
+                id="toggleOrdenacao"
+                onclick="produto.toggleOrdenacao()"
+                class="btnToggleOrdenacao"
+              >
+                ↑ Crescente
+              </button>
+              <input
+                type="text"
+                id="pesquisarInput"
+                placeholder="Pesquisar"
+                class="input"
+                oninput="produto.aplicarFiltrosEOrdenacao()"
+              />
+            </div>
+          </div>
+          <div id="vendas">
+            <table id="tabela">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Data</th>
+                  <th>Cliente</th>
+                  <th>Categoria</th>
+                  <th>Produto</th>
+                  <th>Valor</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <aside>
+        <div class="card">
+          <div class="titleHeader">
+            <h2>Criar venda:</h2>
+            <div id="criarVendasActionButtons">
+              <input
+                type="submit"
+                name=""
+                id="salvar"
+                value="Salvar"
+                onclick="produto.salvar()"
+              />
+
+              <input
+                type="reset"
+                name=""
+                id="cancelar"
+                value="Cancelar"
+                onclick="produto.salvar()"
+              />
+            </div>
+          </div>
+          <div id="form">
+            <label for="data" class="label">Data: </label>
+            <input type="date" class="input" id="data" />
+
+            <label for="cliente">Cliente: </label>
+            <input type="text" class="input" id="cliente" />
+
+            <label for="categoria" class="label">Categoria: </label>
+            <select name="" id="categoria" class="select">
+              <option value="Hardware">Hardware</option>
+              <option value="Software">Software</option>
+              <option value="Periféricos">Periféricos</option>
+              <option value="Notebooks e PCs">Notebooks e PCs</option>
+              <option value="Redes">Redes</option>
+            </select>
+
+            <label for="produto" class="label">Produto: </label>
+            <input type="text" class="input" id="produto" />
+
+            <label for="valor" class="label">Valor: </label>
+            <input type="number" class="input" id="valor" />
+          </div>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>
